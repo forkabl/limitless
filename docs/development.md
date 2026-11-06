@@ -27,6 +27,6 @@ go vet ./...
 ```
 
 Running without flags displays help. The greeting does not create a database.
-`internal/storage.Open` provides the SQLite connection for future persistence
-commands; its caller supplies the database path. No application schema is defined
-yet.
+The `session record` command stores coding agent sessions in the workspace's
+SQLite database. See [session hook setup](session-hooks.md) to enable it for Codex
+and Claude Code.

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/limitless\" session record --harness claude-code --supports-resume",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
