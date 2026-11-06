@@ -1,0 +1,39 @@
+# Initial workspace definition draft. No parser or runtime consumes this yet.
+# The root is relative to this file. Repository paths are relative to the root.
+format_version = 1
+name = "forkabl"
+organization = "https://github.com/forkabl"
+root = "../.."
+
+[environment]
+provider = "devenv"
+definition_repository = "limitless"
+
+[policy]
+worktree_creation = "when-independent-checkout-required"
+resume = "reuse-existing-workstream-resources"
+state_storage = "local-sqlite-outside-checkouts"
+secret_storage = "runtime-provider-references-only"
+
+[[repositories]]
+name = "limitless"
+url = "git@github.com:forkabl/limitless.git"
+path = "limitless"
+purpose = "Workspace manager"
+
+[[repositories]]
+name = "litegit"
+url = "git@github.com:forkabl/litegit.git"
+path = "litegit"
+purpose = "Lightweight Git backend"
+
+[[repositories]]
+name = "litelist"
+url = "git@github.com:forkabl/litelist.git"
+path = "litelist"
+purpose = "Shared task list"
+
+# The browser remains a separately located legacy checkout with build dependencies.
+[related.browser]
+url = "https://github.com/forkabl/limitless-browser"
+purpose = "Browser spike"
